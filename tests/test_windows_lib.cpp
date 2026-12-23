@@ -547,6 +547,31 @@ private Q_SLOTS:
         QCOMPARE(commandProgram(QStringLiteral("MsiExec.exe /X{1}")), QStringLiteral("MsiExec.exe"));
     }
 
+    // the folder raye-windows-place gave the program, outside the space
+    void pickedFolders()
+    {
+        const Space s{QStringLiteral("picked"), m_tmp.path() + QStringLiteral("/picked")};
+        const QString disk = m_tmp.path() + QStringLiteral("/disk");
+        const QString tool = disk + QStringLiteral("/Games/Good Tool/tool.exe");
+        put(tool, "MZ");
+        put(disk + QStringLiteral("/Private/x.exe"), "MZ");
+        const QString onDisk = QStringLiteral("P:\\Games\\Good Tool\\tool.exe");
+        QVERIFY(toUnixPath(s, onDisk).isEmpty());
+
+        put(s.path + QStringLiteral("/.raye-place"),
+            QStringLiteral("{\"folder\": \"%1/Games\", \"drive\": \"p\", \"mount\": \"%1\"}").arg(disk).toUtf8());
+        QCOMPARE(toUnixPath(s, onDisk), tool);
+        QCOMPARE(toUnixPath(s, QStringLiteral("\"p:\\GAMES\\good tool\\TOOL.exe\"")), tool);
+        QVERIFY(toUnixPath(s, QStringLiteral("P:\\Private\\x.exe")).isEmpty());
+        QVERIFY(toUnixPath(s, QStringLiteral("P:\\Games\\..\\Private\\x.exe")).isEmpty());
+        QVERIFY(toUnixPath(s, QStringLiteral("Q:\\Games\\Good Tool\\tool.exe")).isEmpty());
+
+        put(s.path + QStringLiteral("/.raye-place"),
+            QStringLiteral("{\"folder\": \"%1/Games\", \"drive\": \"z\", \"mount\": \"/\"}").arg(disk).toUtf8());
+        QCOMPARE(toUnixPath(s, QStringLiteral("Z:") + QString(tool).replace(QLatin1Char('/'), QLatin1Char('\\'))), tool);
+        QVERIFY(toUnixPath(s, QStringLiteral("Z:\\etc\\passwd")).isEmpty());
+    }
+
     void diskUsageStaysInside()
     {
         Space s;

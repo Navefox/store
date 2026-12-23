@@ -3,6 +3,8 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QRegularExpression>
 #include <QSet>
 #include <QStandardPaths>
@@ -47,6 +49,30 @@ void addUsage(const std::filesystem::path &p, int depth, std::set<std::pair<dev_
     std::error_code ec;
     for (std::filesystem::directory_iterator it(p, ec), end; !ec && it != end; it.increment(ec))
         addUsage(it->path(), depth + 1, seen, total);
+}
+
+// The folder on this PC the person picked for the program (raye-base's
+// raye-windows-place writes .raye-place): a drive, where it leads, and the
+// one folder of it that belongs to the space.
+struct Place {
+    QString drive, root, folder;
+};
+
+Place placeOf(const Space &space)
+{
+    QFile f(space.path + QStringLiteral("/.raye-place"));
+    if (!f.open(QIODevice::ReadOnly) || f.size() > 1024 * 1024)
+        return {};
+    const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
+    Place p;
+    p.drive = o.value(QStringLiteral("drive")).toString();
+    p.folder = QDir::cleanPath(o.value(QStringLiteral("folder")).toString());
+    p.root = p.drive == QLatin1String("z") ? QString() : QDir::cleanPath(o.value(QStringLiteral("mount")).toString());
+    if (p.root == QLatin1String("/"))
+        p.root.clear();
+    if (p.drive.size() != 1 || !p.folder.startsWith(QLatin1Char('/')) || !(p.root.isEmpty() || p.root.startsWith(QLatin1Char('/'))))
+        return {};
+    return p;
 }
 
 } // namespace
@@ -158,10 +184,16 @@ QString toUnixPath(const Space &space, const QString &windowsPath)
     QString p = expandWindowsVars(windowsPath.trimmed(), windowsUser(space));
     if (p.size() >= 2 && p.startsWith(QLatin1Char('"')) && p.endsWith(QLatin1Char('"')))
         p = p.mid(1, p.size() - 2);
-    if (p.size() < 3 || p.at(1) != QLatin1Char(':') || p.at(0).toLower() != QLatin1Char('c')
-        || (p.at(2) != QLatin1Char('\\') && p.at(2) != QLatin1Char('/')))
+    if (p.size() < 3 || p.at(1) != QLatin1Char(':') || (p.at(2) != QLatin1Char('\\') && p.at(2) != QLatin1Char('/')))
         return {};
     QString current = space.path + QStringLiteral("/drive_c");
+    Place place;
+    if (p.at(0).toLower() != QLatin1Char('c')) {
+        place = placeOf(space);
+        if (place.drive != QString(p.at(0).toLower()))
+            return {};
+        current = place.root;
+    }
     const QStringList parts = p.mid(3).split(QRegularExpression(QStringLiteral("[\\\\/]")), Qt::SkipEmptyParts);
     for (const QString &part : parts) {
         if (part == QLatin1String(".") || part == QLatin1String("..") || part.contains(QChar(0)))
@@ -172,7 +204,7 @@ QString toUnixPath(const Space &space, const QString &windowsPath)
             continue;
         }
         // Wine finds files whatever the case of the letters
-        const QStringList names = QDir(current).entryList(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System);
+        const QStringList names = QDir(current.isEmpty() ? QStringLiteral("/") : current).entryList(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System);
         QString match;
         for (const QString &n : names) {
             if (n.compare(part, Qt::CaseInsensitive) == 0) {
@@ -184,6 +216,9 @@ QString toUnixPath(const Space &space, const QString &windowsPath)
             return {};
         current += QLatin1Char('/') + match;
     }
+    // of another drive, only the picked folder is the program's
+    if (!place.drive.isEmpty() && current != place.folder && !current.startsWith(place.folder + QLatin1Char('/')))
+        return {};
     return current;
 }
 

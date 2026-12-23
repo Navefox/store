@@ -635,6 +635,9 @@ QList<Program> listPrograms(const QString &root, const EntryPaths &paths, const 
             }
             if (programs.size() == 1) {
                 p.size = diskUsage(space.path); // removing it frees the whole space
+                const QString location = toUnixPath(space, expandWindowsVars(e.installLocation, user));
+                if (!location.isEmpty() && !location.startsWith(space.path + QLatin1Char('/')) && QFileInfo(location).isDir())
+                    p.size += diskUsage(location); // in a folder the person picked
             } else {
                 const QString location = toUnixPath(space, expandWindowsVars(e.installLocation, user));
                 if (!e.installLocation.isEmpty() && !location.isEmpty() && QFileInfo(location).isDir())
