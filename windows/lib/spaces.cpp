@@ -8,6 +8,7 @@
 #include <QRegularExpression>
 #include <QSet>
 #include <QStandardPaths>
+#include <QStorageInfo>
 
 #include <filesystem>
 #include <set>
@@ -227,6 +228,9 @@ bool isPlaceAway(const Space &space)
     const Place place = placeOf(space);
     if (place.drive.isEmpty() || place.root.isEmpty())
         return false;
+    const QStorageInfo disk(place.root);
+    if (disk.isValid() && disk.rootPath() == place.root)
+        return false; // the disk is there: the folder was deleted
     // a disk that is out can leave an empty folder where it was
     const QDir folder(place.folder);
     return !folder.exists() || (place.folder == place.root && folder.isEmpty());

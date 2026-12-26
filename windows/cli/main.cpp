@@ -170,6 +170,10 @@ int removeSpace(const QString &root, const EntryPaths &paths, const QString &slu
     // Recheck after Wine has flushed the registry.
     if (isSharedSpace(space, root))
         return CannotRemove;
+    // a folder outside the space is never deleted: raye-base says what stays
+    const QString place = QStringLiteral("/usr/libexec/raye-windows-place");
+    if (QFileInfo::exists(space.path + QStringLiteral("/.raye-place")) && QFileInfo(place).isExecutable())
+        QProcess::execute(place, {QStringLiteral("gone"), space.path});
     if (!removeSpaceEntries(slug, paths) || !removeSpaceFolder(root, slug))
         return Failed;
     removed(root);
