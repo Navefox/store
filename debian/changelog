@@ -1,3 +1,9 @@
+raye-store (2.1.0~dev12) resolute; urgency=medium
+
+  * Horizon can be installed again: version 0.2.139, from its new address.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sat, 26 Dec 2026 23:39:00 +0000
+
 raye-store (2.1.0~dev11) resolute; urgency=medium
 
   * Windows programs installed in a folder or on a disk you chose are in
