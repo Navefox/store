@@ -6,8 +6,10 @@ import json
 import os
 import pathlib
 import runpy
+import subprocess
 import tempfile
 import unittest
+import unittest.mock
 
 SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
 latest = runpy.run_path(str(SRC / "raye-store-latest"))
@@ -133,6 +135,30 @@ class TestRun(unittest.TestCase):
         self.assertEqual(r["state"], "failed")
         self.assertIn("no network", json.dumps(r))
         self.assertIn("updated", json.dumps(r))
+
+    def debs_as(self, answer):
+        """the .deb step with polkit's answer (0 allowed, 2 needs a password)"""
+        calls = []
+
+        def run(cmd, **_):
+            calls.append(os.path.basename(cmd[0]))
+            if calls[-1] == "pkcheck":
+                return subprocess.CompletedProcess(cmd, answer, "", "")
+            return subprocess.CompletedProcess(cmd, 0, "updated app 1 2\n", "")
+
+        with unittest.mock.patch.object(subprocess, "run", run):
+            return list(auto["debs"]()), calls
+
+    def test_never_asks_a_standard_account_for_a_password(self):
+        for answer in (1, 2, 127):
+            steps, calls = self.debs_as(answer)
+            self.assertNotIn("pkexec", calls)
+            self.assertEqual([s[1] for s in steps], ["skipped"])
+
+    def test_an_administrators_account_updates_the_debs(self):
+        steps, calls = self.debs_as(0)
+        self.assertEqual(calls, ["pkcheck", "pkexec"])
+        self.assertEqual(steps, [("app", "updated", "2")])
 
     def test_status_is_written_atomically_with_the_time(self):
         with tempfile.TemporaryDirectory() as tmp:

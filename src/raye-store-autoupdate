@@ -65,7 +65,19 @@ def appimages():
     return runpy.run_path(os.path.join(HERE, "raye-store-appimage"))["update_all"]()
 
 
+def may_update_debs():
+    """True when polkit lets this account do it without a password: a
+    background run must never put a password prompt on the screen."""
+    try:
+        return subprocess.run(["pkcheck", "--action-id", "org.raye.store.extra-update", "--process", str(os.getpid())],
+                              capture_output=True, stdin=subprocess.DEVNULL, timeout=30).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def debs():
+    if not may_update_debs():
+        return [("", "skipped", "an administrator's account does these updates")]
     r = subprocess.run(["/usr/bin/pkexec", os.path.join(HERE, "raye-store-extra"), "update-all"],
                        capture_output=True, text=True, stdin=subprocess.DEVNULL)
     failed = [l for l in r.stdout.splitlines() if l.startswith("failed ")]
