@@ -31,6 +31,8 @@ QString expandWindowsVars(const QString &path, const QString &user);
 // C:\... -> the file in the space, letters in any case; empty when it is
 // not there, not on C: or tries to leave the drive
 QString toUnixPath(const Space &space, const QString &windowsPath);
+// the program is on a disk that is not connected: nothing says it is gone
+bool isPlaceAway(const Space &space);
 // the program of a command line: "C:\a b\x.exe" /S -> C:\a b\x.exe
 QString commandProgram(const QString &commandLine);
 

@@ -342,6 +342,10 @@ ScanResult scanSpace(const Space &space, const EntryPaths &paths)
     QHash<QString, Entry> before;
     for (const Entry &e : spaceEntries(space.slug, paths))
         before.insert(e.id, e);
+    if (isPlaceAway(space)) {
+        result.kept = before.values();
+        return result;
+    }
 
     QStringList made = readState(space);
     QStringList madeNow;

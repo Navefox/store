@@ -616,6 +616,29 @@ private Q_SLOTS:
         QCOMPARE(desktopExecArg(QStringLiteral("plain")), QStringLiteral("plain"));
     }
 
+    // a disk that is out keeps its programs in Start; the folder itself gone does not
+    void unpluggedDiskKeepsEntries()
+    {
+        Space s;
+        QVERIFY(findSpace(m_root, QStringLiteral("raye-test"), &s));
+        QTemporaryDir out;
+        const EntryPaths paths{out.path() + QStringLiteral("/apps"), out.path() + QStringLiteral("/icons"), {}};
+        const int count = scanSpace(s, paths).added.size();
+        QVERIFY(count > 0);
+        const QString menu = s.path + QStringLiteral("/drive_c");
+        QVERIFY(QDir().rename(menu, menu + QStringLiteral(".away")));
+        const QString mark = s.path + QStringLiteral("/.raye-place");
+        put(mark, QStringLiteral("{\"folder\": \"%1/none/Games\", \"drive\": \"p\", \"mount\": \"%1/none\"}").arg(out.path()).toUtf8());
+        const ScanResult gone = scanSpace(s, paths);
+        put(mark, QStringLiteral("{\"folder\": \"%1/none/Games\", \"drive\": \"z\", \"mount\": \"/\"}").arg(out.path()).toUtf8());
+        const ScanResult deleted = scanSpace(s, paths);
+        QVERIFY(QFile::remove(mark));
+        QVERIFY(QDir().rename(menu + QStringLiteral(".away"), menu));
+        QCOMPARE(gone.removed.size(), 0);
+        QCOMPARE(gone.kept.size(), count);
+        QCOMPARE(deleted.removed.size(), count);
+    }
+
     void scanWritesEntries()
     {
         Space s;

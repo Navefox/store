@@ -222,6 +222,16 @@ QString toUnixPath(const Space &space, const QString &windowsPath)
     return current;
 }
 
+bool isPlaceAway(const Space &space)
+{
+    const Place place = placeOf(space);
+    if (place.drive.isEmpty() || place.root.isEmpty())
+        return false;
+    // a disk that is out can leave an empty folder where it was
+    const QDir folder(place.folder);
+    return !folder.exists() || (place.folder == place.root && folder.isEmpty());
+}
+
 QString commandProgram(const QString &commandLine)
 {
     const QString c = commandLine.trimmed();
