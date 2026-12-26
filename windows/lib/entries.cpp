@@ -459,10 +459,13 @@ ScanResult scanSpace(const Space &space, const EntryPaths &paths)
         result.removed.append(e);
     }
     for (const QString &file : ownFiles(paths.desktop, space.slug)) {
-        const QString link = readDesktopFile(file).value(QStringLiteral("X-Raye-Windows-Link"));
-        if (madeNow.contains(link) && wantedDesktop.contains(file))
-            continue;
+        const QHash<QString, QString> keys = readDesktopFile(file);
         const QString id = QFileInfo(file).completeBaseName();
+        if (madeNow.contains(keys.value(QStringLiteral("X-Raye-Windows-Link"))) && wantedDesktop.contains(file))
+            continue;
+        // Raye's own shortcut to a new program, not its installer's
+        if (keys.value(QStringLiteral("X-Raye-Shortcut")) == QLatin1String("true") && wanted.contains(id))
+            continue;
         QFile::remove(file);
         if (!idForTarget.values().contains(id))
             removeIcons(id, paths.icons);

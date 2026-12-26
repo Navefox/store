@@ -616,6 +616,33 @@ private Q_SLOTS:
         QCOMPARE(desktopExecArg(QStringLiteral("plain")), QStringLiteral("plain"));
     }
 
+    // Raye's own shortcut to a new program (raye-desktop-shortcut) is a copy
+    // of its Start entry: it stays while the program does
+    void rayesShortcutStays()
+    {
+        Space s;
+        QVERIFY(findSpace(m_root, QStringLiteral("raye-test"), &s));
+        QTemporaryDir out;
+        const EntryPaths paths{out.path() + QStringLiteral("/apps"), out.path() + QStringLiteral("/icons"), out.path() + QStringLiteral("/desk")};
+        QVERIFY(QDir().mkpath(paths.desktop));
+        const ScanResult first = scanSpace(s, paths);
+        QString menuOnly; // one without a shortcut of its installer's
+        for (const Entry &e : first.added)
+            if (!QFileInfo::exists(paths.desktop + QLatin1Char('/') + e.id + QStringLiteral(".desktop")))
+                menuOnly = e.id;
+        QVERIFY(!menuOnly.isEmpty());
+        QFile entry(paths.applications + QLatin1Char('/') + menuOnly + QStringLiteral(".desktop"));
+        QVERIFY(entry.open(QIODevice::ReadOnly));
+        const QByteArray text = entry.readAll() + "X-Raye-Shortcut=true\n";
+        const QString shortcut = paths.desktop + QLatin1Char('/') + menuOnly + QStringLiteral(".desktop");
+        const QString old = paths.desktop + QStringLiteral("/raye-win-raye-test-gone.desktop");
+        put(shortcut, text);
+        put(old, text);
+        scanSpace(s, paths);
+        QVERIFY(QFileInfo::exists(shortcut));
+        QVERIFY(!QFileInfo::exists(old));
+    }
+
     // a disk that is out keeps its programs in Start; the folder itself gone does not
     void unpluggedDiskKeepsEntries()
     {
