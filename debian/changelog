@@ -5,6 +5,7 @@ raye-store (2.1.0~dev11) resolute; urgency=medium
   * A Windows program on a disk that is not plugged in keeps its Start entry.
   * Removing a Windows program says which files stay in the folder you chose.
   * Raye's desktop shortcut to a Windows program no longer goes away.
+  * The daily app update no longer asks for a password in a standard account.
 
  -- techoraye <techoraye@users.noreply.github.com>  Sat, 26 Dec 2026 06:47:17 +0000
 
