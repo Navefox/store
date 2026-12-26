@@ -159,7 +159,7 @@ class TestExtras(unittest.TestCase):
         self.assertEqual(app["categories"], ["Game"])
         self.assertEqual(
             app["appimage"]["url"],
-            f"https://dl.playhorizon.dev/launcher%40{app['version']}/horizon-launcher-linux-x86_64.AppImage",
+            f"https://github.com/horizon-rust/horizon/releases/download/launcher%40{app['version']}/horizon-launcher-linux-x86_64.AppImage",
         )
         self.assertRegex(app["appimage"]["sha256"], r"^[0-9a-f]{64}$")
         self.assertEqual(app["icon"], "/usr/share/raye-store/icons/horizon.png")

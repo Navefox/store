@@ -440,10 +440,10 @@
             "developer": "Horizon",
             "license": "LGPL-3.0-or-later",
             "homepage": "https://playhorizon.dev/",
-            "version": "0.2.108",
+            "version": "0.2.139",
             "appimage": {
-                "url": "https://dl.playhorizon.dev/launcher%400.2.108/horizon-launcher-linux-x86_64.AppImage",
-                "sha256": "b6dc64739a1e98b6553f157d504201b042fb35caac5a8f6aab25665a709a3487"
+                "url": "https://github.com/horizon-rust/horizon/releases/download/launcher%400.2.139/horizon-launcher-linux-x86_64.AppImage",
+                "sha256": "53415f2b5509e4777a2fd7b88652e135832138d4d5639d2df7a0b4e2c1400343"
             },
             "categories": [
                 "Game"
