@@ -17,6 +17,7 @@ In short:
   downloads new code of its maker when it runs. Give a fixed version and its SHA-256; each new version is a
   change here, so that somebody looks at it before it is installed as administrator.
 - `updates` is for known projects with several maintainers; `tests/test_store_data.py` holds the list.
+  Canva for Linux and XylarBlox are on it too: the owner of Raye looks at their versions with their maker.
 
 Questions: `#development` on [Discord](https://discord.gg/rayelinux). Security problems: by mail to
 bonjour@rayelinux.com, never in a public issue.

@@ -167,9 +167,10 @@ class TestExtras(unittest.TestCase):
 
     def test_only_known_projects_update_themselves(self):
         # what follows "updates" installs as administrator without anybody at
-        # Raye looking at it: never a program made by one person (CONTRIBUTING.md)
+        # Raye looking at it: only the projects of this list (CONTRIBUTING.md)
         known = {"storytold/craft-launcher", "Heroic-Games-Launcher/HeroicGamesLauncher", "QuadraHQ/Quadra",
-                 "anomalyco/opencode", "rustudio-org/rustudio"}
+                 "anomalyco/opencode", "rustudio-org/rustudio",
+                 "Canva-for-Linux/canva-linux", "XylarBloxHQ/XylarBlox"}
 
         def followed(node):
             if isinstance(node, dict):
