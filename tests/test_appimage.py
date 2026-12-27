@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Tests for raye-store-appimage, without network."""
+import contextlib
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -10,6 +11,7 @@ import pathlib
 import stat
 import tempfile
 import unittest
+from unittest import mock
 
 HELPER = pathlib.Path(__file__).resolve().parent.parent / "src" / "raye-store-appimage"
 loader = importlib.machinery.SourceFileLoader("raye_store_appimage", str(HELPER))
@@ -246,6 +248,37 @@ class TestArchive(unittest.TestCase):
         # nothing newer: nothing to do
         self.assertEqual(rsa.update_all(catalog=self.cat, env=self.env, opener=FakeOpener(newer),
                                         releases=lambda repo: release, proc=self.tmp.name + "/noproc"), [])
+
+
+class UpdateButtonTests(unittest.TestCase):
+    """What pressing Update on one AppImage answers."""
+
+    def run_with(self, result):
+        seen = {}
+
+        def fake(**kw):
+            seen.update(kw)
+            return result
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.dict(rsa.update_one.__globals__, {"update_all": fake}), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = rsa.update_one("appimage:org.example.App")
+        self.assertEqual(seen, {"only": "appimage:org.example.App", "asked": True})
+        return code, out.getvalue(), err.getvalue()
+
+    def test_nothing_newer_is_not_a_failure(self):
+        self.assertEqual(self.run_with([]), (0, "", ""))
+
+    def test_updated(self):
+        self.assertEqual(self.run_with([("org.example.App", "updated", "2")]), (0, "", ""))
+
+    def test_an_open_app_is_named(self):
+        self.assertEqual(self.run_with([("org.example.App", "busy", "2")])[:2], (1, "error busy\n"))
+
+    def test_a_failure_says_why(self):
+        code, _, err = self.run_with([("org.example.App", "failed", "<urlopen error offline>")])
+        self.assertEqual(code, 1)
+        self.assertIn("urlopen error offline", err)
 
 
 if __name__ == "__main__":

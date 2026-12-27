@@ -169,7 +169,9 @@ public:
         ReasonBusy, ReasonNotFound, ReasonUnknown, ReasonNeeded,
         // a Windows program: the download is not the file the Store names,
         // its setup stopped, or it closed with nothing installed
-        ReasonDamaged, ReasonSetupStopped, ReasonSetupClosed
+        ReasonDamaged, ReasonSetupStopped, ReasonSetupClosed,
+        // the app to update is open
+        ReasonOpen
     };
     Q_ENUM(Reason)
     // is an app on this PC: a check that could not run says Unknown, never Absent

@@ -1882,3 +1882,7 @@ msgstr "d MMMM yyyy 'р."
 msgctxt "@info source of an answer"
 msgid "ProtonDB player reports"
 msgstr "Відгуки гравців на ProtonDB"
+
+#: src/installer.cpp
+msgid "This app is open. Close it, then try again."
+msgstr "Програму відкрито. Закрийте її та спробуйте ще раз."

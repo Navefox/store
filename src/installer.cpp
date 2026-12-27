@@ -153,6 +153,7 @@ QString Installer::reasonText(Reason reason)
     case ReasonDamaged: return i18n("The download was damaged or isn't the expected file, so nothing was installed. Try again.");
     case ReasonSetupStopped: return i18n("The program's setup stopped before the end. Try again.");
     case ReasonSetupClosed: return i18n("The program's setup closed before the program was installed. Try again.");
+    case ReasonOpen: return i18n("This app is open. Close it, then try again.");
     case ReasonUnknown: break;
     }
     return i18n("Something went wrong. Try again later.");
@@ -1805,6 +1806,7 @@ public:
         m_error.clear();
         m_reason = Installer::ReasonNone;
         m_firstRemaining = 0;
+        m_cleanUp = true;
         m_found.clear();
         m_installed.clear();
         PackageKit::Transaction *t = PackageKit::Daemon::resolve(job.ref, PackageKit::Transaction::FilterArch);
@@ -1877,6 +1879,17 @@ private:
                       false);
                 return;
             }
+            if (!resolving && exit != PackageKit::Transaction::ExitSuccess && !m_error.isEmpty())
+                qWarning("raye-store: %s %s: %s", qPrintable(m_job.action), qPrintable(m_job.ref), qPrintable(m_error));
+            // refused with what only it needed: the app alone may still go
+            if (!resolving && m_cleanUp && !m_cancelled && m_reason == Installer::ReasonNeeded
+                && m_job.action == QLatin1String("remove") && !m_installed.isEmpty()) {
+                m_cleanUp = false;
+                m_error.clear();
+                m_reason = Installer::ReasonNone;
+                watch(PackageKit::Daemon::removePackage(m_installed.first(), false, false), false);
+                return;
+            }
             JobResult r;
             r.ok = exit == PackageKit::Transaction::ExitSuccess;
             r.cancelled = exit == PackageKit::Transaction::ExitCancelled || exit == PackageKit::Transaction::ExitCancelledPriority
@@ -1905,6 +1918,7 @@ private:
     JobSpec m_job;
     QPointer<PackageKit::Transaction> m_transaction;
     QStringList m_found;     // versions that can be installed
+    bool m_cleanUp = true; // a removal takes what only the app needed with it
     QStringList m_installed; // the installed one
     QString m_error;
     Installer::Reason m_reason = Installer::ReasonNone;
@@ -1984,6 +1998,8 @@ private:
             return Installer::ReasonSetupStopped;
         if (kind == QLatin1String("setup-closed"))
             return Installer::ReasonSetupClosed;
+        if (kind == QLatin1String("busy"))
+            return Installer::ReasonOpen;
         return Installer::ReasonNone;
     }
 

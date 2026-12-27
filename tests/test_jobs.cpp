@@ -943,7 +943,7 @@ private Q_SLOTS:
                 "    print('raye-store-windows: the download does not match the SHA-256 in the list', file=sys.stderr)\n"
                 "    sys.exit(1)\n"
                 "if pkg in ('stopped', 'closed', 'offline'):\n"
-                "    print('error ' + {'stopped': 'setup-stopped', 'closed': 'setup-closed', 'offline': 'network'}[pkg], flush=True)\n"
+                "    print('error ' + {'stopped': 'setup-stopped', 'closed': 'setup-closed', 'offline': 'network', 'open': 'busy'}[pkg], flush=True)\n"
                 "    print('raye-store-windows: something technical', file=sys.stderr)\n"
                 "    sys.exit(1)\n"
                 "if pkg == 'steps':\n"
@@ -1019,6 +1019,7 @@ private Q_SLOTS:
             {QStringLiteral("damaged"), Installer::ReasonDamaged},
             {QStringLiteral("stopped"), Installer::ReasonSetupStopped},
             {QStringLiteral("closed"), Installer::ReasonSetupClosed},
+            {QStringLiteral("open"), Installer::ReasonOpen},
             {QStringLiteral("offline"), Installer::ReasonNoNetwork}};
         for (const auto &[ref, reason] : kinds) {
             job.ref = ref;

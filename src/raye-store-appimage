@@ -401,9 +401,11 @@ def swap_in(tmp, image):
     os.replace(tmp, image)
 
 
-def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc="/proc", report=say, preview=False, only=None):
+def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc="/proc", report=say, preview=False, only=None, asked=False):
     """Brings each installed Store AppImage to its newest GitHub release.
-    [(id, "updated"|"busy"|"failed", version or reason)]; nothing when up to date."""
+    [(id, "updated"|"busy"|"failed", version or reason)]; nothing when up to date.
+    When the person asked for it, an open app is updated too: what runs keeps the
+    old file, the next start takes the new one. Not one unpacked in a folder."""
     latest = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "raye-store-latest"))
     releases = releases or latest["fetch_latest"]
     with open(catalog, "rb") as f:
@@ -433,7 +435,8 @@ def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc
             if preview:
                 out.append((entry["key"], current, found[0]))
                 continue
-            if is_running(os.path.join(archive_dir(entry["key"], env), entry["archive"]) if entry["archive"] else image, proc):
+            program = os.path.join(archive_dir(entry["key"], env), entry["archive"]) if entry["archive"] else image
+            if (entry["archive"] or not asked) and is_running(program, proc):
                 out.append((entry["key"], "busy", found[0]))
                 continue
             tmp = download(found[1], found[2], os.path.dirname(image), opener=opener, report=lambda l: None)
@@ -457,10 +460,21 @@ def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc
     return out
 
 
+def update_one(ref, **where):
+    """The Update button: says why when it did not work."""
+    result = update_all(only=ref, asked=True, **where)
+    if not result or result[0][1] == "updated":
+        return 0    # nothing newer is not a failure
+    if result[0][1] == "busy":
+        say("error busy")
+    else:
+        print(f"raye-store-appimage: {result[0][2]}", file=sys.stderr)
+    return 1
+
+
 def main(argv):
     if len(argv) == 3 and argv[1] == "update" and os.geteuid() != 0:
-        result = update_all(only=argv[2])
-        return 0 if result and result[0][1] == "updated" else 1
+        return update_one(argv[2])
     if len(argv) == 2 and argv[1] == "update-all":
         if os.geteuid() == 0:
             print("raye-store-appimage: runs as the person, never as root", file=sys.stderr)

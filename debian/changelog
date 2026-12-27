@@ -1,3 +1,13 @@
+raye-store (2.1.4) resolute; urgency=medium
+
+  * Update works on an app that is open; the new version is used from its next
+    start. Where that is not possible, the Store says to close the app, and it
+    no longer says that something went wrong when nothing is newer.
+  * An app that could not be removed together with what only it needed is
+    removed alone.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sun, 27 Dec 2026 13:01:45 +0000
+
 raye-store (2.1.3) resolute; urgency=medium
 
   * Apps, Games, Library and Settings show at once that they are loading, and
