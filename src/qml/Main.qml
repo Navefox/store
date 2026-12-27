@@ -59,7 +59,9 @@ Kirigami.ApplicationWindow {
     }
     function goSection(page) {
         if (route.page === page) {
-            pages.current().toTop()
+            const page = pages.current()
+            if (page)
+                page.toTop()
             return
         }
         go({ page: page })
@@ -222,6 +224,12 @@ Kirigami.ApplicationWindow {
         const f = window.activeFocusItem
         if (f && (within(f, mainRow) || within(f, window.overlay)))
             return
+        const page = pages.current()
+        if (page)
+            page.forceActiveFocus()
+    }
+    // out of the search box, into the page (which may still be loading)
+    function toPage() {
         const page = pages.current()
         if (page)
             page.forceActiveFocus()
@@ -407,13 +415,13 @@ Kirigami.ApplicationWindow {
                     // Esc: the search box emptied leaves the results, and
                     // once empty hands the keys back to the page
                     onCleared: if (window.route.page === "search") window.back()
-                    onLeave: pages.current().forceActiveFocus()
+                    onLeave: window.toPage()
                     onActiveFocusChanged: if (!activeFocus) suggest.dismiss()
                     Keys.onDownPressed: {
                         if (suggest.shown)
                             suggest.down()
                         else
-                            pages.current().forceActiveFocus()
+                            window.toPage()
                     }
                     Keys.onUpPressed: suggest.up()
                 }
@@ -528,8 +536,15 @@ Kirigami.ApplicationWindow {
                         onOpen: app => window.showApp(app)
                         onShowRow: spec => pages.showRow(spec)
                     }
+                    // these pages are made in slices, so the window answers
+                    // meanwhile and this shows from the first frame
+                    PageLoading {
+                        anchors.fill: parent
+                        visible: [appsLoader, gamesLoader, libraryLoader, settingsLoader].some(l => l.visible && l.status === Loader.Loading)
+                    }
                     Loader {
                         id: appsLoader
+                        asynchronous: true
                         anchors.fill: parent
                         active: pages.inUse("apps")
                         visible: window.route.page === "apps"
@@ -541,6 +556,7 @@ Kirigami.ApplicationWindow {
                     }
                     Loader {
                         id: gamesLoader
+                        asynchronous: true
                         anchors.fill: parent
                         active: pages.inUse("games")
                         visible: window.route.page === "games"
@@ -560,6 +576,7 @@ Kirigami.ApplicationWindow {
                     }
                     Loader {
                         id: libraryLoader
+                        asynchronous: true
                         anchors.fill: parent
                         active: pages.inUse("library")
                         visible: window.route.page === "library"
@@ -571,6 +588,7 @@ Kirigami.ApplicationWindow {
                     }
                     Loader {
                         id: settingsLoader
+                        asynchronous: true
                         anchors.fill: parent
                         active: pages.inUse("settings")
                         visible: window.route.page === "settings"
