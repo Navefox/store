@@ -942,7 +942,7 @@ private Q_SLOTS:
                 "    print('error damaged', flush=True)\n"
                 "    print('raye-store-windows: the download does not match the SHA-256 in the list', file=sys.stderr)\n"
                 "    sys.exit(1)\n"
-                "if pkg in ('stopped', 'closed', 'offline'):\n"
+                "if pkg in ('stopped', 'closed', 'offline', 'open'):\n"
                 "    print('error ' + {'stopped': 'setup-stopped', 'closed': 'setup-closed', 'offline': 'network', 'open': 'busy'}[pkg], flush=True)\n"
                 "    print('raye-store-windows: something technical', file=sys.stderr)\n"
                 "    sys.exit(1)\n"
