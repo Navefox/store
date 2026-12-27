@@ -170,7 +170,7 @@ class TestExtras(unittest.TestCase):
         # Raye looking at it: only the projects of this list (CONTRIBUTING.md)
         known = {"storytold/craft-launcher", "Heroic-Games-Launcher/HeroicGamesLauncher", "QuadraHQ/Quadra",
                  "anomalyco/opencode", "rustudio-org/rustudio",
-                 "Canva-for-Linux/canva-linux", "XylarBloxHQ/XylarBlox"}
+                 "XylarBloxHQ/XylarBlox"}
 
         def followed(node):
             if isinstance(node, dict):

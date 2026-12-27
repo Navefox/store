@@ -555,59 +555,6 @@
             ]
         },
         {
-            "id": "io.github.canva_for_linux.Canva",
-            "name": "Canva for Linux",
-            "summary": {
-                "en": "Canva's desktop app, running on Linux",
-                "fr": "L'application de bureau de Canva, sous Linux",
-                "de": "Die Desktop-App von Canva unter Linux",
-                "es": "La aplicación de escritorio de Canva en Linux",
-                "hu": "A Canva asztali alkalmazása Linuxon",
-                "it": "L'app desktop di Canva su Linux",
-                "pt_BR": "O aplicativo de desktop do Canva no Linux",
-                "ru": "Настольное приложение Canva в Linux",
-                "uk": "Настільний застосунок Canva у Linux"
-            },
-            "description": {
-                "en": "<p>Canva for Linux runs the official macOS version of Canva through Darling. Open it and press Install Canva: it downloads the app from Canva's own server, checks it and adds Canva to your apps. You sign in on canva.com in your browser, and stay signed in.</p><p>This port is made by Mrmariix, not by Canva. It is an early version, and it draws without the graphics card, so large designs can be slow.</p>",
-                "fr": "<p>Canva for Linux fait tourner la version macOS officielle de Canva grâce à Darling. Ouvrez-la et appuyez sur Install Canva : elle télécharge l'application depuis le serveur de Canva, la vérifie et ajoute Canva à vos applications. Vous vous connectez sur canva.com dans votre navigateur, et vous restez connecté.</p><p>Ce portage est fait par Mrmariix, pas par Canva. C'est une version précoce, et l'affichage se fait sans la carte graphique : les grands designs peuvent être lents.</p>",
-                "de": "<p>Canva for Linux führt die offizielle macOS-Version von Canva über Darling aus. Öffnen Sie es und klicken Sie auf Install Canva: Es lädt die App vom Server von Canva, prüft sie und fügt Canva zu Ihren Apps hinzu. Sie melden sich im Browser auf canva.com an und bleiben angemeldet.</p><p>Diese Portierung stammt von Mrmariix, nicht von Canva. Es ist eine frühe Version, die ohne die Grafikkarte zeichnet, daher können große Designs langsam sein.</p>",
-                "es": "<p>Canva for Linux ejecuta la versión oficial de Canva para macOS mediante Darling. Ábrelo y pulsa Install Canva: descarga la aplicación desde el servidor de Canva, la comprueba y añade Canva a tus aplicaciones. Inicias sesión en canva.com desde tu navegador y la sesión se mantiene.</p><p>Esta adaptación la hace Mrmariix, no Canva. Es una versión temprana y dibuja sin la tarjeta gráfica, así que los diseños grandes pueden ir lentos.</p>",
-                "hu": "<p>A Canva for Linux a Canva hivatalos macOS-változatát futtatja a Darling segítségével. Nyissa meg, és kattintson az Install Canva gombra: letölti az alkalmazást a Canva saját kiszolgálójáról, ellenőrzi, és hozzáadja a Canvát az alkalmazásaihoz. A böngészőben, a canva.com oldalon jelentkezik be, és bejelentkezve marad.</p><p>Ezt az átiratot Mrmariix készíti, nem a Canva. Korai változat, és a videokártya nélkül rajzol, ezért a nagy tervek lassúak lehetnek.</p>",
-                "it": "<p>Canva for Linux esegue la versione macOS ufficiale di Canva tramite Darling. Aprilo e premi Install Canva: scarica l'app dal server di Canva, la controlla e aggiunge Canva alle tue app. Accedi su canva.com dal browser e resti connesso.</p><p>Questo port è realizzato da Mrmariix, non da Canva. È una versione iniziale e disegna senza la scheda grafica, quindi i progetti grandi possono essere lenti.</p>",
-                "pt_BR": "<p>O Canva for Linux executa a versão oficial do Canva para macOS pelo Darling. Abra-o e clique em Install Canva: ele baixa o aplicativo do servidor do próprio Canva, confere e adiciona o Canva aos seus aplicativos. Você entra em canva.com pelo navegador e continua conectado.</p><p>Esta adaptação é feita por Mrmariix, não pelo Canva. É uma versão inicial e desenha sem a placa de vídeo, então designs grandes podem ficar lentos.</p>",
-                "ru": "<p>Canva for Linux запускает официальную версию Canva для macOS через Darling. Откройте программу и нажмите Install Canva: она скачает приложение с сервера Canva, проверит его и добавит Canva к вашим приложениям. Вы входите на canva.com в браузере и остаётесь в системе.</p><p>Этот порт делает Mrmariix, а не Canva. Это ранняя версия, и она рисует без видеокарты, поэтому большие дизайны могут работать медленно.</p>",
-                "uk": "<p>Canva for Linux запускає офіційну версію Canva для macOS через Darling. Відкрийте програму й натисніть Install Canva: вона завантажить застосунок із сервера Canva, перевірить його й додасть Canva до ваших застосунків. Ви входите на canva.com у браузері й залишаєтеся в системі.</p><p>Цей порт робить Mrmariix, а не Canva. Це рання версія, і вона малює без відеокарти, тож великі дизайни можуть працювати повільно.</p>"
-            },
-            "icon": "/usr/share/raye-store/icons/canva-linux.png",
-            "developer": "Mrmariix",
-            "license": "GPL-3.0-or-later",
-            "homepage": "https://github.com/Canva-for-Linux/canva-linux",
-            "keywords": [
-                "canva",
-                "design",
-                "graphics",
-                "presentation",
-                "poster",
-                "social media",
-                "graphisme",
-                "présentation"
-            ],
-            "desktop": "io.github.canva_for_linux.Manager.desktop",
-            "package": "canva-linux",
-            "version": "0.1.4",
-            "url": "https://github.com/Canva-for-Linux/canva-linux/releases/download/v0.1.4/canva-linux_0.1.4_amd64.deb",
-            "sha256": "abd7eb77bf0de5bf74eed0f4d6d49bf989ef1638a35088f02a954c471ed3758e",
-            "categories": [
-                "Graphics"
-            ],
-            "preview": true,
-            "updates": {
-                "github": "Canva-for-Linux/canva-linux",
-                "asset": "canva-linux_{version}_amd64.deb"
-            }
-        },
-        {
             "id": "org.xylarblox.XylarBlox",
             "name": "XylarBlox",
             "summary": {
