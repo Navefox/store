@@ -481,7 +481,7 @@ msgstr "Більше"
 
 msgctxt "@action:inmenu"
 msgid "Show in Store"
-msgstr "Показати в Store"
+msgstr "Показати в Крамниці"
 
 msgctxt "@action:inmenu"
 msgid "Uninstall…"
@@ -496,7 +496,7 @@ msgid "No apps yet"
 msgstr "Програм ще немає"
 
 msgid "Apps you install from the Store show up here."
-msgstr "Програми, які ви встановлюєте зі Store, з’являються тут."
+msgstr "Програми, які ви встановлюєте з Крамниці, з’являються тут."
 
 msgctxt "@action:button"
 msgid "Browse apps"
@@ -588,10 +588,10 @@ msgid "Search everything"
 msgstr "Шукати всюди"
 
 msgid "Store"
-msgstr "Store"
+msgstr "Крамниця"
 
 msgid "That did not work: %1"
-msgstr "Це не спрацювало: %1"
+msgstr "Не вдалося: %1"
 
 msgid "Home"
 msgstr "Головна"
@@ -894,7 +894,7 @@ msgid "App components"
 msgstr "Компоненти програм"
 
 msgid "Open Store"
-msgstr "Відкрити Store"
+msgstr "Відкрити Крамницю"
 
 msgid "Apps for Raye Linux"
 msgstr "Програми для Raye Linux"
@@ -947,7 +947,7 @@ msgid "Other apps or Raye itself need this, so it can't be removed."
 msgstr "Цей компонент потрібен іншим програмам або самій Raye, тому його не можна видалити."
 
 msgid "That didn't work. The system says: %1"
-msgstr "Це не спрацювало. Система повідомляє: %1"
+msgstr "Не вдалося виконати дію. Система повідомляє: %1"
 
 msgid "%1 is still on this PC."
 msgstr "%1 досі на цьому ПК."
@@ -984,10 +984,10 @@ msgid "Update apps automatically"
 msgstr "Оновлювати програми автоматично"
 
 msgid "Once a day, when this PC is plugged in and idle. Raye Update looks after the system."
-msgstr "Раз на день, коли цей ПК підключено до живлення і він неактивний. Оновлення Raye дбає про систему."
+msgstr "Раз на день, коли цей ПК підключено до живлення і він неактивний. Про систему дбає «Оновлення Raye»."
 
 msgid "Once a day, when this PC is plugged in and idle. Raye Update looks after the system. Last run: %1"
-msgstr "Раз на день, коли цей ПК підключено до живлення і він неактивний. Оновлення Raye дбає про систему. Останній запуск: %1"
+msgstr "Раз на день, коли цей ПК підключено до живлення і він неактивний. Про систему дбає «Оновлення Raye». Останній запуск: %1"
 
 msgctxt "@title"
 msgid "Search"
@@ -1049,7 +1049,7 @@ msgid "Raye tried it: it opens and does most of its job, but not everything work
 msgstr "Raye перевірила її: вона відкривається та виконує більшість завдань, але не все працює тут."
 
 msgid "Its anti-cheat refuses this system. Raye won't try to get around it: that gets accounts banned."
-msgstr "Її античит відхиляє цю систему. Raye не намагатиметься обійти його: це призводить до блокування облікових записів."
+msgstr "Її античит не підтримує цю систему. Raye не намагатиметься обійти його: це призводить до блокування облікових записів."
 
 msgid "This is the native version, not the Windows one. It starts faster and fits in better on Raye."
 msgstr "Це нативна версія, а не версія для Windows. Вона запускається швидше та краще вписується в Raye."
@@ -1123,7 +1123,7 @@ msgid "Something went wrong while installing this app."
 msgstr "Під час встановлення цієї програми щось пішло не так."
 
 msgid "The app's own setup didn't finish. Try again, or ask whoever made it."
-msgstr "Власний установлювач програми не завершився. Спробуйте ще раз або зверніться до розробника."
+msgstr "Власний установлювач програми не завершив роботу. Спробуйте ще раз або зверніться до розробника."
 
 msgid "There isn't enough free space on this PC."
 msgstr "На цьому ПК недостатньо вільного місця."
@@ -1138,7 +1138,7 @@ msgid "This app can't be installed alongside an app that's already on this PC."
 msgstr "Цю програму не можна встановити поруч із програмою, яка вже є на цьому ПК."
 
 msgid "This app doesn't come from the Store, so Raye can't check it. Install it only if you trust where you got it."
-msgstr "Ця програма не зі Store, тому Raye не може її перевірити. Установлюйте її, лише якщо довіряєте джерелу."
+msgstr "Ця програма не з Крамниці, тому Raye не може її перевірити. Установлюйте її, лише якщо довіряєте джерелу."
 
 msgid "This app is made for a different kind of processor (%1) and can't run on this PC."
 msgstr "Цю програму створено для іншого типу процесора (%1), і вона не може працювати на цьому ПК."
@@ -1210,7 +1210,7 @@ msgid "These Windows programs have no version for Raye. This app does the same k
 msgstr "Ці програми Windows не мають версії для Raye. Ця програма виконує таку саму роботу."
 
 msgid "Raye turns on Steam Play for every game when it installs Steam, so Windows games install and start with one click. Games whose anti-cheat refuses Linux still won't start."
-msgstr "Raye вмикає Steam Play для кожної гри під час встановлення Steam, тож ігри для Windows установлюються та запускаються в один клік. Ігри, чий античит відхиляє Linux, усе одно не запустяться."
+msgstr "Raye вмикає Steam Play для кожної гри під час встановлення Steam, тож ігри для Windows установлюються та запускаються в один клік. Ігри, чий античит не підтримує Linux, усе одно не запустяться."
 
 msgid "Sign in to Epic Games, GOG and Amazon from Heroic to see all your games. The first time it starts, Heroic downloads what Windows games need to run."
 msgstr "Увійдіть в Epic Games, GOG та Amazon із Heroic, щоб бачити всі свої ігри. Під час першого запуску Heroic завантажує те, що потрібно іграм для Windows."
@@ -1450,7 +1450,7 @@ msgid "Get it from %1"
 msgstr "Отримати від %1"
 
 msgid "%1 gives its installer only to people signed in to their account. Sign in on the page that opens, download it, then open the file from your Downloads folder: Raye sets it up from there."
-msgstr "%1 надає свій установлювач лише тим, хто ввійшов у свій обліковий запис. Увійдіть на сторінці, що відкриється, завантажте його, а потім відкрийте файл із папки «Завантаження»: Raye встановить його звідти."
+msgstr "%1 надає свій установлювач лише тим, хто ввійшов у свій обліковий запис. Увійдіть на сторінці, що відкриється, завантажте його, а потім відкрийте файл із теки «Завантаження»: Raye встановить його звідти."
 
 msgid "Its maker's own installer, from its maker's page, not checked by Raye"
 msgstr "Власний установлювач від розробника зі сторінки розробника, не перевірений Raye"
@@ -1575,7 +1575,7 @@ msgstr "Бібліотека"
 
 msgctxt "@info keyboard shortcut"
 msgid "Store settings"
-msgstr "Параметри Store"
+msgstr "Параметри Крамниці"
 
 msgctxt "@info a key on the keyboard"
 msgid "Enter"
@@ -1615,7 +1615,7 @@ msgstr "Показати ці клавіатурні скорочення"
 
 msgctxt "@info keyboard shortcut"
 msgid "Close the Store"
-msgstr "Закрити Store"
+msgstr "Закрити Крамницю"
 
 msgctxt "@title:window"
 msgid "Keyboard shortcuts"
@@ -1643,10 +1643,10 @@ msgid "Installing this app would remove %1, a part of Raye, so it can't be insta
 msgstr "Установлення цієї програми видалило б %1, частину Raye, тому її не можна встановити в такий спосіб."
 
 msgid "%1 is also in the Store, and that's the one we recommend: it updates by itself and is set up for Raye."
-msgstr "%1 також є в Store, і саме її ми рекомендуємо: вона оновлюється сама та налаштована для Raye."
+msgstr "%1 також є в Крамниці, і саме її ми рекомендуємо: вона оновлюється сама та налаштована для Raye."
 
 msgid "Get it from the Store"
-msgstr "Отримати зі Store"
+msgstr "Отримати з Крамниці"
 
 msgctxt "@label the app's format: APT package, Flatpak, AppImage"
 msgid "Format"
@@ -1686,10 +1686,10 @@ msgid "Its makers' own package, checked by Raye before it installs."
 msgstr "Власний пакунок від розробників, перевірений Raye перед установленням."
 
 msgid "From Flathub: it runs in a sandbox, and the Store keeps it up to date."
-msgstr "Із Flathub: працює в ізольованому середовищі, а Store підтримує його актуальним."
+msgstr "Із Flathub: працює в ізольованому середовищі, а Крамниця підтримує його актуальним."
 
 msgid "One file in your own folder, for you only: no password needed."
-msgstr "Один файл у вашій папці, лише для вас: пароль не потрібен."
+msgstr "Один файл у вашій теці, лише для вас: пароль не потрібен."
 
 msgid "Checking the download…"
 msgstr "Перевірка завантаження…"
@@ -1704,10 +1704,10 @@ msgid "The download was damaged or isn't the expected file, so nothing was insta
 msgstr "Завантаження було пошкоджено або це не очікуваний файл, тому нічого не встановлено. Спробуйте ще раз."
 
 msgid "The program's setup stopped before the end. Try again."
-msgstr "Установлення програми зупинилося до завершення. Спробуйте ще раз."
+msgstr "Установлення програми перервалося до завершення. Спробуйте ще раз."
 
 msgid "The program's setup closed before the program was installed. Try again."
-msgstr "Установлення програми закрилося до того, як програму було встановлено. Спробуйте ще раз."
+msgstr "Вікно встановлення закрилося до завершення. Спробуйте ще раз."
 
 
 #: src/debfile.cpp
@@ -1716,7 +1716,7 @@ msgstr "Цього файлу більше немає. Можливо, його 
 
 #: src/debfile.cpp
 msgid "This file can't be opened from where it is. Move it to your Downloads folder and try again."
-msgstr "Цей файл не можна відкрити звідси. Перемістіть його до папки «Завантаження» та спробуйте ще раз."
+msgstr "Цей файл не можна відкрити звідси. Перемістіть його до теки «Завантаження» та спробуйте ще раз."
 
 #: src/debfile.cpp
 msgid "Raye couldn't read this file. Try opening it again."
@@ -1738,8 +1738,8 @@ msgstr "Рекомендуємо"
 # Machine translation (2026-12), please review.
 #: src/qml/AppPage.qml:689
 #, kde-format
-msgid "Installing means you accept its <a href=\"%1\">license terms</a>."
-msgstr "Установлюючи, ви приймаєте <a href=\"%1\">умови ліцензії</a>."
+msgid "Installing means you accept its <a href=\"%1\">license terms&lt;/a&gt;."
+msgstr "Установлюючи, ви приймаєте <a href=\"%1\">умови ліцензії&lt;/a&gt;."
 
 #: src/qml/ui/Format.qml
 msgctxt "@info where the app comes from"
@@ -1748,7 +1748,7 @@ msgstr "Власний репозиторій розробників"
 
 #: src/qml/ui/Format.qml
 msgid "From its makers' own repository: it runs in a sandbox, and the Store keeps it up to date."
-msgstr "З репозиторію розробників: працює в пісочниці, а Крамниця підтримує його актуальним."
+msgstr "З репозиторію розробників: працює в ізольованому середовищі, а Крамниця підтримує його актуальним."
 
 #: src/qml/AppPage.qml
 msgid "Free · from its makers' own repository"
@@ -1799,7 +1799,7 @@ msgstr "Блокується античитом"
 
 # Machine translation (2026-12), please review.
 msgid "Does not run on Raye today"
-msgstr "Зараз не працює на Raye"
+msgstr "Зараз не працює в Raye"
 
 # Machine translation (2026-12), please review.
 msgid "In Steam, open the game's Properties and paste this in Launch options: %1"
@@ -1811,7 +1811,7 @@ msgstr "Її античит (%1) зараз не дозволяє запуска
 
 # Machine translation (2026-12), please review.
 msgid "Its anti-cheat does not accept Raye. There is no setting that changes this."
-msgstr "Її античит не приймає Raye. Жодне налаштування цього не змінить."
+msgstr "Її античит не підтримує Raye. Жодне налаштування цього не змінить."
 
 # Machine translation (2026-12), please review.
 msgid "Its anti-cheat does not let it run on Linux today."
@@ -1823,11 +1823,11 @@ msgstr "Її античит дозволяє запускати гру в Linux.
 
 # Machine translation (2026-12), please review.
 msgid "Most had to change something, and not the same thing."
-msgstr "Більшості довелося щось змінювати, і не те саме."
+msgstr "Більшості довелося щось змінювати, і в кожного — різне."
 
 # Machine translation (2026-12), please review.
 msgid "Most players who reported in the past year say it does not work."
-msgstr "Більшість гравців, які повідомили за останній рік, кажуть, що вона не працює."
+msgstr "Більшість гравців, які залишили відгук за останній рік, кажуть, що вона не працює."
 
 # Machine translation (2026-12), please review.
 msgid "Not enough people have reported on this game."
@@ -1839,7 +1839,7 @@ msgstr "Невідомо"
 
 # Machine translation (2026-12), please review.
 msgid "Players do not agree on whether it works."
-msgstr "Гравці не сходяться в тому, чи вона працює."
+msgstr "Думки гравців щодо її роботи розділилися."
 
 # Machine translation (2026-12), please review.
 msgid "Players report that parts without the anti-cheat do run, such as playing alone."
@@ -1851,7 +1851,7 @@ msgstr "Команда Raye, за вимогами розробника гри"
 
 # Machine translation (2026-12), please review.
 msgid "This is what players reported and what anti-cheat makers allow. An update of a game can change it at any time. Data: ProtonDB (ODbL) and Are We Anti-Cheat Yet (MIT)."
-msgstr "Так повідомляють гравці й так дозволяють творці античитів. Оновлення гри може змінити це будь-якої миті. Дані: ProtonDB (ODbL) та Are We Anti-Cheat Yet (MIT)."
+msgstr "Це дані зі звітів гравців і інформації від розробників античитів. Оновлення гри може змінити це будь-якої миті. Дані: ProtonDB (ODbL) та Are We Anti-Cheat Yet (MIT)."
 
 # Machine translation (2026-12), please review.
 msgid "Type the name of a game, then press Enter."
@@ -1876,7 +1876,7 @@ msgstr "Працює після налаштування"
 # Machine translation (2026-12), please review.
 msgctxt "@info a date format, as in 23 December 2026"
 msgid "d MMMM yyyy"
-msgstr "d MMMM yyyy 'р."
+msgstr "d MMMM yyyy 'р.'"
 
 # Machine translation (2026-12), please review.
 msgctxt "@info source of an answer"
