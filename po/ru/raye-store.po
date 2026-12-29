@@ -376,8 +376,8 @@ msgstr "Завершение обновления…"
 msgid "Installing…"
 msgstr "Установка…"
 
-msgid "Installing means you accept its <a href=\"%1\">license terms&lt;/a&gt;."
-msgstr "Установка означает, что вы принимаете <a href=\"%1\">условия лицензии&lt;/a&gt;."
+msgid "Installing means you accept its <a href=\"%1\">license terms</a>."
+msgstr "Установка означает, что вы принимаете <a href=\"%1\">условия лицензии</a>."
 
 msgid "Installing · %1%"
 msgstr "Установка · %1%"
