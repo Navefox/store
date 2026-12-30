@@ -412,6 +412,52 @@
             ]
         },
         {
+            "id": "com.anthropic.Claude",
+            "name": "Claude",
+            "summary": {
+                "en": "Claude desktop app, including Claude Code",
+                "fr": "Application de bureau Claude, avec Claude Code"
+            },
+            "description": {
+                "en": "<p>The official Claude desktop app for Linux from Anthropic. Chat with Claude, work with files, or use Claude Code to work on a project folder.</p><p>This Linux release is in beta and is supported on Ubuntu 22.04 or later and Debian 12 or later, on x86-64.</p>",
+                "fr": "<p>L’application Claude officielle pour Linux, publiée par Anthropic. Discutez avec Claude, travaillez avec des fichiers ou utilisez Claude Code dans un dossier de projet.</p><p>Cette version Linux est en bêta et fonctionne sur Ubuntu 22.04 ou version ultérieure et Debian 12 ou version ultérieure, sur x86-64.</p>"
+            },
+            "icon": "/usr/share/raye-store/icons/claude.png",
+            "developer": "Anthropic",
+            "license": "Proprietary",
+            "homepage": "https://claude.ai/download",
+            "desktop": "claude-desktop.desktop",
+            "keywords": ["ai", "assistant", "chat", "coding", "claude code"],
+            "categories": ["Network", "Development"],
+            "package": "claude-desktop",
+            "version": "20.10192.1",
+            "url": "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.10192.1_amd64.deb",
+            "sha256": "0c9cffaaa1a3d0f8e52b950351eeb9338f110a67ebf2a2dfedb017aed05a2b61"
+        },
+        {
+            "id": "com.openai.ChatGPT",
+            "name": "ChatGPT",
+            "summary": {
+                "en": "ChatGPT desktop app with Codex",
+                "fr": "Application de bureau ChatGPT avec Codex"
+            },
+            "description": {
+                "en": "<p>The official ChatGPT desktop app for Linux from OpenAI, with Codex for working with local projects and files.</p><p>This preview supports Ubuntu 24.04 or later and Debian 13 or later, on x86-64.</p>",
+                "fr": "<p>L’application ChatGPT officielle pour Linux, publiée par OpenAI, avec Codex pour travailler sur des projets et des fichiers locaux.</p><p>Cette version en aperçu fonctionne sur Ubuntu 24.04 ou version ultérieure et Debian 13 ou version ultérieure, sur x86-64.</p>"
+            },
+            "icon": "/usr/share/raye-store/icons/chatgpt.png",
+            "developer": "OpenAI",
+            "license": "Proprietary",
+            "homepage": "https://chatgpt.com/download/",
+            "desktop": "chatgpt.desktop",
+            "keywords": ["ai", "assistant", "chat", "coding", "codex"],
+            "categories": ["Network", "Development"],
+            "package": "chatgpt",
+            "version": "26.1218.102019",
+            "url": "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/main/c/chatgpt/chatgpt_26.1218.102019_amd64.deb",
+            "sha256": "1b51bd484ca2c148fd7bee1f10254dce95750dc8c8853d6e8aa9c10072b6e90b"
+        },
+        {
             "id": "dev.playhorizon.Horizon",
             "name": "Horizon",
             "summary": {
